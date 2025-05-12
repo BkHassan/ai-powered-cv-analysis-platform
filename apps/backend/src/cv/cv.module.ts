@@ -10,7 +10,6 @@ import { ConfigService } from '@nestjs/config';
   controllers: [CvController],
   providers: [
     CvService,
-    // QuizService,
     {
       provide: ChromaClient,
       useFactory: (configService: ConfigService) =>
@@ -18,5 +17,6 @@ import { ConfigService } from '@nestjs/config';
       inject: [ConfigService],
     },
   ],
+  exports: [CvService],
 })
 export class CvModule {}
