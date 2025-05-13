@@ -3,6 +3,8 @@ import { CvService } from './cv.service';
 import { CvController } from './cv.controller';
 import { ChromaClient } from 'chromadb';
 import { ConfigService } from '@nestjs/config';
+// import { QuizService } from './quiz.service';
+// import { QuizController } from './quiz.controller';
 
 @Module({
   controllers: [CvController],
@@ -10,10 +12,11 @@ import { ConfigService } from '@nestjs/config';
     CvService,
     {
       provide: ChromaClient,
-      useFactory: (configService: ConfigService) => 
+      useFactory: (configService: ConfigService) =>
         new ChromaClient({ path: configService.get<string>('CHROMADB_URL') }),
       inject: [ConfigService],
     },
   ],
+  exports: [CvService],
 })
 export class CvModule {}
