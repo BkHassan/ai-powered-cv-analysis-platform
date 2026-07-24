@@ -1,6 +1,9 @@
 packages:
   - apps/*
 
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+allowBuilds:
+  '@swc/core': true
+  bcrypt: true
+  canvas: true
+  sharp: true
+  unrs-resolver: true

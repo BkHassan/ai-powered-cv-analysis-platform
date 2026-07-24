@@ -1,0 +1,11 @@
+allowBuilds:
+  '@swc/core': true
+  canvas: true
+  sharp: true
+  unrs-resolver: true
+
+onlyBuiltDependencies:
+  - '@swc/core'
+  - canvas
+  - sharp
+  - unrs-resolver
